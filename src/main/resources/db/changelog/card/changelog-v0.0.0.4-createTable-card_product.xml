@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+         http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet author="josh" id="v0.0.0.4-1">
+        <createTable remarks="卡片商品" tableName="card_product">
+            <column name="id" type="BIGINT(20)" remarks="主键">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="name" type="VARCHAR(64)" remarks="卡片商品名称">
+                <constraints nullable="false"/>
+            </column>
+            <column name="card_association" type="TINYINT(3)" remarks="信用卡組織 1:visa 2:mastercard 3:AE 4:JCB 5:unionPay">
+                <constraints nullable="false"/>
+            </column>
+            <column name="card_issuer_id" type="BIGINT(20)" remarks="發卡商id">
+                <constraints nullable="false" foreignKeyName="fk_card_issuer_id" references="card_issuer(id)"/>
+            </column>
+            <column name="cryptocurrency" type="VARCHAR(20)" remarks="虛擬貨幣">
+                <constraints nullable="false" foreignKeyName="fk_cryptocurrency_symbol" references="cryptocurrency(symbol)"/>
+            </column>
+            <column name="currency" type="VARCHAR(20)" remarks="法幣">
+                <constraints nullable="false" foreignKeyName="fk_currency_symbol" references="currency(symbol)"/>
+            </column>
+            <column name="remark" type="VARCHAR(255)" remarks="備註"/>
+            <column name="created_at" type="timestamp" defaultValue="2000-01-01 00:00:00" remarks="创建时间"/>
+            <column name="updated_at" type="timestamp" defaultValue="2000-01-01 00:00:00" remarks="修改时间"/>
+        </createTable>
+        <modifySql dbms="mysql">
+            <append value=" engine innodb"/>
+        </modifySql>
+    </changeSet>
+
+    <changeSet id="v0.0.0.4-2" author="josh">
+        <addAutoIncrement columnDataType="BIGINT(20)" columnName="id" startWith="1000000000000000" tableName="card_product"/>
+        <sql dbms="mysql">
+            ALTER TABLE `card_product` CHANGE `created_at` `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT "創建時間";
+            ALTER TABLE `card_product` CHANGE `updated_at` `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT "更新時間";
+        </sql>
+        <rollback>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

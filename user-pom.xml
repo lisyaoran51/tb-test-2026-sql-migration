@@ -115,7 +115,7 @@
                 <version>${liquibase-maven-plugin.version}</version>
                 <configuration>
                     <driver>com.mysql.jdbc.Driver</driver>
-                    <url>jdbc:mysql://localhost:3311/linkpay_sql_migration</url>
+                    <url>jdbc:mysql://localhost:3311/linkpay_user</url>
                     <username>root</username>
                     <password>123456</password>
                     <propertyFile>src/main/resources/liquibase.properties</propertyFile>

@@ -1,0 +1,24 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: sql-migration
+
+  liquibase:
+    enabled: true
+#    change-log: classpath:db/changelog/user/changelog-master.xml
+    url: jdbc:mysql://127.0.0.1:3311/linkpay_card
+    user: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3311/linkpay_card
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver # 3.2.0开始支持SPI可省略此配置
+
+  jpa:
+    hibernate:
+      ddl-auto: none
