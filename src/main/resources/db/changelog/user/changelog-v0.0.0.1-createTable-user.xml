@@ -28,13 +28,19 @@
             <column name="gender" type="TINYINT(4)" remarks="性別 1:男 2:女">
                 <constraints nullable="true" unique="false" />
             </column>
+            <column name="city" type="VARCHAR(40)" remarks="城市">
+                <constraints nullable="false"/>
+            </column>
+            <column name="postal_code" type="VARCHAR(40)" remarks="郵遞區號">
+                <constraints nullable="false"/>
+            </column>
             <column name="address" type="VARCHAR(511)" remarks="地址">
                 <constraints nullable="true" unique="false" />
             </column>
             <column name="country_code" type="SMALLINT" remarks="國際電話冠碼(ITU所訂) 中國:86 新加坡:65 台灣:886">
                 <constraints nullable="true" unique="false" />
             </column>
-            <column name="national_phone_number" type="SMALLINT" remarks="國內電話號碼">
+            <column name="national_phone_number" type="VARCHAR(40)" remarks="國內電話號碼">
                 <constraints nullable="true" unique="false" />
             </column>
             <column name="merchant_id" type="BIGINT(20)" remarks="商戶id">
@@ -53,7 +59,7 @@
     </changeSet>
 
     <changeSet id="v0.0.0.1-2" author="josh">
-        <addAutoIncrement columnDataType="BIGINT(20)" columnName="id" startWith="1000000000000000" tableName="user"/>
+        <addAutoIncrement columnDataType="BIGINT(20)" columnName="id" startWith="1" tableName="user"/>
         <sql dbms="mysql">
             ALTER TABLE `user` CHANGE `created_at` `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT "創建時間";
             ALTER TABLE `user` CHANGE `updated_at` `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT "更新時間";

@@ -10,6 +10,12 @@ mvn clean package liquibase:update -DskipTests -f notify-pom.xml -Dspring.config
 mvn clean package liquibase:update -DskipTests -f user-pom.xml -Dspring.config.location=src/main/resource/application-user.yml
 mvn clean package liquibase:update -DskipTests -f order-pom.xml -Dspring.config.location=src/main/resource/application-order.yml
 mvn clean package liquibase:update -DskipTests -f card-pom.xml -Dspring.config.location=src/main/resource/application-card.yml
+mvn clean package liquibase:update -DskipTests -f agency-pom.xml -Dspring.config.location=src/main/resource/application-agency.yml
+mvn clean package liquibase:rollback -Dliquibase.rollbackCount=1 -DskipTests -f order-pom.xml
 mvn clean package liquibase:rollback -Dliquibase.rollbackCount=1 -DskipTests -f user-pom.xml
 
 liquibase --driver=com.mysql.cj.jdbc.Driver --changeLogFile=./structure.xml --url="jdbc:mysql://127.0.0.1:3311/linkpay_notify" --username=root --password=123456 generateChangeLog
+
+
+
+mvn clean package liquibase:update -DskipTests -Dliquibase.toTag=1  -f order-pom.xml -Dspring.config.location=src/main/resource/application-order.yml

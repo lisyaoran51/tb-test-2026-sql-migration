@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+         http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet author="josh" id="v0.0.0.3-1">
+        <createTable tableName="transfer" remarks="交易" >
+            <column name="id" type="BIGINT(20)" remarks="主键">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="order_number" type="VARCHAR(150)" remarks="訂單編號"/>
+            <column name="redirect_link" type="text" remarks="供應商跳轉連結"/>
+            <column name="user_id" type="BIGINT(20)" remarks="用戶id">
+                <constraints nullable="false"/>
+            </column>
+            <column name="cryptocurrency" type="VARCHAR(20)" remarks="虛擬貨幣">
+                <constraints nullable="false" foreignKeyName="fk_cryptocurrency_symbol" references="cryptocurrency(symbol)"/>
+            </column>
+            <column name="transfer_amount" type="DECIMAL(18,8)" remarks="交易金額">
+                <constraints nullable="false"/>
+            </column>
+            <column name="direction" type="TINYINT(4)" remarks="交易方向 1:存款 2:提款">
+                <constraints nullable="false"/>
+            </column>
+            <column name="payment_status" type="TINYINT(4)" remarks="付款狀態 1:創建中 2:待付款 3:付款中 4:完成付款 5:付款失敗 6:超時">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="timestamp" defaultValue="2000-01-01 00:00:00" remarks="创建时间"/>
+            <column name="updated_at" type="timestamp" defaultValue="2000-01-01 00:00:00" remarks="修改时间"/>
+        </createTable>
+        <modifySql dbms="mysql">
+            <append value=" engine innodb" />
+        </modifySql>
+    </changeSet>
+
+    <changeSet id="v0.0.0.3-2" author="josh">
+        <addAutoIncrement columnDataType="BIGINT(20)" columnName="id" startWith="1" tableName="transfer"/>
+        <sql dbms="mysql">
+            ALTER TABLE `transfer` CHANGE `created_at` `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT "創建時間";
+            ALTER TABLE `transfer` CHANGE `updated_at` `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT "更新時間";
+        </sql>
+        <rollback>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

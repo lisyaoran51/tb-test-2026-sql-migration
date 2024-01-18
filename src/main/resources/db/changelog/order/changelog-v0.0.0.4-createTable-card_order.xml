@@ -5,7 +5,7 @@
         xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
          http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
 
-    <changeSet author="josh" id="v0.0.0.1-1">
+    <changeSet author="josh" id="v0.0.0.4-1">
         <createTable tableName="card_order" remarks="卡片訂單" >
             <column name="id" type="BIGINT(20)" remarks="主键">
                 <constraints nullable="false" primaryKey="true"/>
@@ -13,15 +13,44 @@
             <column name="user_id" type="BIGINT(20)" remarks="用戶id">
                 <constraints nullable="false"/>
             </column>
+            <column name="order_number" type="VARCHAR(150)" remarks="訂單編號"/>
             <column name="user_first_name" type="VARCHAR(40)" remarks="用戶名"/>
             <column name="user_last_name" type="VARCHAR(40)" remarks="用戶姓"/>
             <column name="user_gender" type="TINYINT(4)" remarks="性別 1:男 2:女"/>
+            <column name="user_country_code" type="SMALLINT" remarks="國際電話冠碼(ITU所訂) 中國:86 新加坡:65 台灣:886">
+                <constraints nullable="true"/>
+            </column>
+            <column name="user_national_phone_number" type="VARCHAR(40)" remarks="國內電話號碼">
+                <constraints nullable="true"/>
+            </column>
+            <column name="redirect_link" type="text" remarks="供應商跳轉連結"/>
+            <column name="transfer_id" type="BIGINT(20)" remarks="交易id">
+                <constraints nullable="false" foreignKeyName="fk_transfer_id" references="transfer(id)"/>
+            </column>
+            <column name="transfer_order_number" type="VARCHAR(150)" remarks="交易訂單編號"/>
+            <column name="agency_plan_id" type="BIGINT(20)" remarks="代理方案id"/>
+            <column name="order_amount" type="DECIMAL(18,8)" remarks="訂單金額">
+                <constraints nullable="false"/>
+            </column>
+            <column name="final_order_amount" type="DECIMAL(18,8)" remarks="最終訂單金額">
+                <constraints nullable="false"/>
+            </column>
+            <column name="shipping_nation_code" type="SMALLINT" remarks="貨運國籍編碼(ISO 3166-1) 中國:156 新加坡:702 台灣:158">
+                <constraints nullable="false"/>
+            </column>
+            <column name="shipping_city" type="VARCHAR(40)" remarks="貨運城市">
+                <constraints nullable="false"/>
+            </column>
+            <column name="shipping_postal_code" type="VARCHAR(40)" remarks="貨運郵遞區號">
+                <constraints nullable="false"/>
+            </column>
             <column name="shipping_address" type="VARCHAR(511)" remarks="貨運地址">
                 <constraints nullable="false"/>
             </column>
-            <column name="payment_status" type="TINYINT(4)" remarks="付款狀態 1:待付款 2:付款中 3:完成付款 4:付款失敗 5:超時 6:待退款 7:退款中 8:退款完成 9:退款失敗"/>
+            <column name="payment_status" type="TINYINT(4)" remarks="付款狀態 1:創建中 2:待付款 3:付款中 4:完成付款 5:付款失敗 6:超時"/>
             <column name="shipping_status" type="TINYINT(4)" remarks="貨運狀態 1:創建貨運 2:等待貨運 3:已出貨 4:創建貨運失敗"/>
             <column name="remark" type="VARCHAR(255)" remarks="備註"/>
+            <column name="agreement" type="mediumtext" remarks="合約"/>
             <column name="created_at" type="timestamp" defaultValue="2000-01-01 00:00:00" remarks="创建时间"/>
             <column name="updated_at" type="timestamp" defaultValue="2000-01-01 00:00:00" remarks="修改时间"/>
             <column name="payment_due_at" type="timestamp" remarks="付款截止时间"/>
@@ -32,8 +61,8 @@
         </modifySql>
     </changeSet>
 
-    <changeSet id="v0.0.0.1-2" author="josh">
-        <addAutoIncrement columnDataType="BIGINT(20)" columnName="id" startWith="1000000000000000" tableName="card_order"/>
+    <changeSet id="v0.0.0.4-2" author="josh">
+        <addAutoIncrement columnDataType="BIGINT(20)" columnName="id" startWith="1" tableName="card_order"/>
         <sql dbms="mysql">
             ALTER TABLE `card_order` CHANGE `created_at` `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT "創建時間";
             ALTER TABLE `card_order` CHANGE `updated_at` `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT "更新時間";

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+         http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet author="josh" id="v0.0.0.1-1">
+        <createTable tableName="currency" remarks="法幣" >
+            <column name="symbol" type="VARCHAR(20)" remarks="法幣符號">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="name" type="VARCHAR(255)" remarks="法幣名稱">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <modifySql dbms="mysql">
+            <append value=" engine innodb" />
+        </modifySql>
+    </changeSet>
+
+    <changeSet author="josh" id="v0.0.0.1-2">
+        <insert tableName="currency">
+            <column name="symbol" value="USD"/>
+            <column name="name" value="United States Dollar"/>
+        </insert>
+        <rollback>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

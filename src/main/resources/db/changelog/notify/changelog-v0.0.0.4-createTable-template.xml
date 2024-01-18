@@ -25,7 +25,7 @@
     </changeSet>
 
     <changeSet id="v0.0.0.4-2" author="josh">
-        <addAutoIncrement columnDataType="BIGINT(20)" columnName="id" startWith="1000000000000000" tableName="template"/>
+        <addAutoIncrement columnDataType="BIGINT(20)" columnName="id" startWith="1" tableName="template"/>
         <sql dbms="mysql">
             ALTER TABLE `template` CHANGE `created_at` `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT "創建時間";
             ALTER TABLE `template` CHANGE `updated_at` `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT "更新時間";

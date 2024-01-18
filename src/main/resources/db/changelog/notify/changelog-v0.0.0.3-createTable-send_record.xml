@@ -29,7 +29,7 @@
     </changeSet>
 
     <changeSet id="v0.0.0.3-2" author="josh">
-        <addAutoIncrement columnDataType="BIGINT(20)" columnName="id" startWith="1000000000000000" tableName="send_record"/>
+        <addAutoIncrement columnDataType="BIGINT(20)" columnName="id" startWith="1" tableName="send_record"/>
         <sql dbms="mysql">
             ALTER TABLE `send_record` CHANGE `created_at` `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT "創建時間";
             ALTER TABLE `send_record` CHANGE `updated_at` `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT "更新時間";
