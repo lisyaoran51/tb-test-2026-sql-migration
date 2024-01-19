@@ -9,4 +9,5 @@
     <include file="db/changelog/order/changelog-v0.0.0.2-createTable-cryptocurrency.xml"/>
     <include file="db/changelog/order/changelog-v0.0.0.3-createTable-transfer.xml"/>
     <include file="db/changelog/order/changelog-v0.0.0.4-createTable-card_order.xml"/>
+    <include file="db/changelog/order/changelog-v0.0.0.5-createTable-transfer_confirm_log.xml"/>
 </databaseChangeLog>
