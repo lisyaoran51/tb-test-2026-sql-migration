@@ -24,7 +24,7 @@
             <column name="direction" type="TINYINT(4)" remarks="交易方向 1:存款 2:提款">
                 <constraints nullable="false"/>
             </column>
-            <column name="payment_status" type="TINYINT(4)" remarks="付款狀態 1:創建中 2:待付款 3:付款中 4:完成付款 5:付款失敗 6:超時 7:金額不符">
+            <column name="payment_status" type="TINYINT(4)" remarks="付款狀態 1:創建中 2:待付款 3:付款中 4:完成付款 5:付款失敗 6:超時 7:金額不符 8:重新付款">
                 <constraints nullable="false"/>
             </column>
             <column name="created_at" type="timestamp" defaultValue="2000-01-01 00:00:00" remarks="创建时间"/>
