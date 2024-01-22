@@ -22,7 +22,7 @@
             <column name="last_name" type="VARCHAR(40)" remarks="姓">
                 <constraints nullable="true" unique="false" />
             </column>
-            <column name="nation_code" type="SMALLINT" remarks="國籍編碼(ISO 3166-1) 中國:156 新加坡:702 台灣:158">
+            <column name="nation_code" type="VARCHAR(10)" remarks="國籍編碼(ISO 3166-1) 中國:CHN 新加坡:SGP 台灣:TWN">
                 <constraints nullable="true" unique="false" />
             </column>
             <column name="gender" type="TINYINT(4)" remarks="性別 1:男 2:女">

@@ -19,3 +19,6 @@ liquibase --driver=com.mysql.cj.jdbc.Driver --changeLogFile=./structure.xml --ur
 
 
 mvn clean package liquibase:update -DskipTests -Dliquibase.toTag=1  -f order-pom.xml -Dspring.config.location=src/main/resource/application-order.yml
+
+
+mvn clean package liquibase:update -DskipTests -f seata-pom.xml -Dspring.config.location=src/main/resource/application-seata.yml

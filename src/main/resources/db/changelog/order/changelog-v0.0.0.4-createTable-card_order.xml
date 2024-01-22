@@ -45,7 +45,7 @@
             <column name="discount" type="DECIMAL(10,7)" remarks="折扣 以百分比表示">
                 <constraints nullable="false"/>
             </column>
-            <column name="shipping_nation_code" type="SMALLINT" remarks="貨運國籍編碼(ISO 3166-1) 中國:156 新加坡:702 台灣:158">
+            <column name="shipping_nation_code" type="VARCHAR(10)" remarks="貨運國籍編碼(ISO 3166-1) 中國:CHN 新加坡:SGP 台灣:TWN">
                 <constraints nullable="false"/>
             </column>
             <column name="shipping_city" type="VARCHAR(40)" remarks="貨運城市">
