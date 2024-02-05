@@ -16,7 +16,7 @@
                 <constraints nullable="false"/>
             </column>
             <column name="cryptocurrency" type="VARCHAR(20)" remarks="虛擬貨幣">
-                <constraints nullable="false" foreignKeyName="fk_cryptocurrency_symbol" references="cryptocurrency(symbol)"/>
+                <constraints nullable="false" foreignKeyName="fk_transfer_cryptocurrency_symbol" references="cryptocurrency(symbol)"/>
             </column>
             <column name="transfer_amount" type="DECIMAL(18,8)" remarks="交易金額">
                 <constraints nullable="false"/>

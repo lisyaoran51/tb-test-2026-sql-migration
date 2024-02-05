@@ -13,6 +13,9 @@
             <column name="jwt_id" type="VARCHAR(100)" remarks="jwt中jti欄位">
                 <constraints nullable="true" unique="true" />
             </column>
+            <column name="subject" type="VARCHAR(255)" remarks="對象 jwt中sub欄位" defaultValue="">
+                <constraints nullable="true"/>
+            </column>
             <column name="audience" type="VARCHAR(255)" remarks="面向 jwt中aud欄位" defaultValue="">
                 <constraints nullable="true"/>
             </column>

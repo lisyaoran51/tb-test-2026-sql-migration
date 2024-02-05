@@ -16,6 +16,7 @@
             <column name="agency_name" type="VARCHAR(64)" remarks="代理商名称">
                 <constraints nullable="false"/>
             </column>
+            <column name="registration_method" type="TINYINT(4)" remarks="註冊方式 1:手機 2:email"/>
             <column name="card_association" type="TINYINT(3)" remarks="信用卡組織 1:visa 2:mastercard 3:AE 4:JCB 5:unionPay">
                 <constraints nullable="false"/>
             </column>

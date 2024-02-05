@@ -8,16 +8,16 @@ spring:
   liquibase:
     enabled: true
 #    change-log: classpath:db/changelog/user/changelog-master.xml
-    url: jdbc:mysql://127.0.0.1:3311/linkpay_order
-    user: root
-    password: 123456
-    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://54.254.60.123:12678/linkpay_order
+    username: devlinkpay
+    password: 'etmtduxp*nb!my8WRZ6'
+    driver-class-name: com.mysql.jdbc.Driver # 3.2.0开始支持SPI可省略此配置
 
   datasource:
-    url: jdbc:mysql://127.0.0.1:3311/linkpay_order
-    username: root
-    password: 123456
-    driver-class-name: com.mysql.cj.jdbc.Driver # 3.2.0开始支持SPI可省略此配置
+    url: jdbc:mysql://54.254.60.123:12678/linkpay_order
+    username: devlinkpay
+    password: 'etmtduxp*nb!my8WRZ6'
+    driver-class-name: com.mysql.jdbc.Driver # 3.2.0开始支持SPI可省略此配置
 
   jpa:
     hibernate:

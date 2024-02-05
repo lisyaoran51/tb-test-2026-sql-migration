@@ -115,9 +115,9 @@
                 <version>${liquibase-maven-plugin.version}</version>
                 <configuration>
                     <driver>com.mysql.jdbc.Driver</driver>
-                    <url>jdbc:mysql://localhost:3311/linkpay_agency</url>
-                    <username>root</username>
-                    <password>123456</password>
+                    <url>jdbc:mysql://54.254.60.123:12678/linkpay_agency</url>
+                    <username>devlinkpay</username>
+                    <password>etmtduxp*nb!my8WRZ6</password>
                     <propertyFile>src/main/resources/liquibase.properties</propertyFile>
                     <outputChangeLogFile>src/main/resources/db/changelog/agency/output.changelog.xml</outputChangeLogFile>
                     <changeLogFile>src/main/resources/db/changelog/agency/changelog.xml</changeLogFile>
