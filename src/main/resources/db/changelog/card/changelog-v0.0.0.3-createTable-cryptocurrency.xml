@@ -19,4 +19,13 @@
         </modifySql>
     </changeSet>
 
+    <changeSet author="josh" id="v0.0.0.3-2">
+        <insert tableName="cryptocurrency">
+            <column name="symbol" value="USDT"/>
+            <column name="name" value="Tether"/>
+        </insert>
+        <rollback>
+        </rollback>
+    </changeSet>
+
 </databaseChangeLog>

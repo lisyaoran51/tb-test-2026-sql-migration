@@ -12,6 +12,10 @@ mvn clean package liquibase:update -DskipTests -f user-pom.xml -Dspring.config.l
 mvn clean package liquibase:update -DskipTests -f card-pom.xml -Dspring.config.location=src/main/resource/application-card.yml
 mvn clean package liquibase:update -DskipTests -f agency-pom.xml -Dspring.config.location=src/main/resource/application-agency.yml
 
+# card
+mvn clean package liquibase:update -DskipTests -f card-pom.xml -Dspring.config.location=src/main/resource/application-card.yml
+mvn clean package liquibase:update -DskipTests -f card-pom-local.xml -Dspring.config.location=src/main/resource/application-card.yml
+
 # agency
 mvn clean package liquibase:update -DskipTests -f agency-pom-local.xml -Dspring.config.location=src/main/resource/application-agency.yml
 mvn clean package liquibase:update -DskipTests -f agency-pom.xml -Dspring.config.location=src/main/resource/application-agency.yml

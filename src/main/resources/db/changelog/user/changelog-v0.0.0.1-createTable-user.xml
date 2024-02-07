@@ -16,20 +16,12 @@
             <column name="password" type="VARCHAR(100)" remarks="密碼" defaultValue="">
                 <constraints nullable="false" />
             </column>
+            <column name="country_code" type="SMALLINT" remarks="國際電話冠碼(ITU所訂) 中國:86 新加坡:65 台灣:886"/>
+            <column name="national_phone_number" type="VARCHAR(40)" remarks="國內電話號碼"/>
             <column name="first_name" type="VARCHAR(40)" remarks="名"/>
             <column name="last_name" type="VARCHAR(40)" remarks="姓"/>
             <column name="nation_code" type="VARCHAR(10)" remarks="國籍編碼(ISO 3166-1) 中國:CHN 新加坡:SGP 台灣:TWN"/>
             <column name="gender" type="TINYINT(4)" remarks="性別 1:男 2:女"/>
-            <column name="city" type="VARCHAR(40)" remarks="城市"/>
-            <column name="postal_code" type="VARCHAR(40)" remarks="郵遞區號"/>
-            <column name="address" type="VARCHAR(511)" remarks="地址"/>
-            <column name="country_code" type="SMALLINT" remarks="國際電話冠碼(ITU所訂) 中國:86 新加坡:65 台灣:886"/>
-            <column name="national_phone_number" type="VARCHAR(40)" remarks="國內電話號碼"/>
-            <column name="agency_id" type="BIGINT(20)" remarks="代理商id"/>
-            <column name="agency_registration_method" type="TINYINT(4)" remarks="代理商註冊方式 1:手機 2:email 3:帳號"/>
-            <column name="country_code_from_agency" type="TINYINT(4)" remarks="用戶在代理商註冊的國際電話冠碼(ITU所訂) 中國:86 新加坡:65 台灣:886"/>
-            <column name="national_phone_number_from_agency" type="VARCHAR(40)" remarks="用戶在代理商註冊的國內電話號碼"/>
-            <column name="email_from_agency" type="VARCHAR(100)" remarks="用戶在代理商註冊的email"/>
             <column name="created_at" type="timestamp" defaultValue="2000-01-01 00:00:00" remarks="创建时间"/>
             <column name="updated_at" type="timestamp" defaultValue="2000-01-01 00:00:00" remarks="修改时间"/>
 

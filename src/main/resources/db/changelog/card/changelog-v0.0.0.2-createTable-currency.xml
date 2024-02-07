@@ -19,4 +19,13 @@
         </modifySql>
     </changeSet>
 
+    <changeSet author="josh" id="v0.0.0.2-2">
+        <insert tableName="currency">
+            <column name="symbol" value="USD"/>
+            <column name="name" value="United States Dollar"/>
+        </insert>
+        <rollback>
+        </rollback>
+    </changeSet>
+
 </databaseChangeLog>

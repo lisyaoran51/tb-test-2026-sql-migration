@@ -17,15 +17,23 @@
                 <constraints nullable="false"/>
             </column>
             <column name="card_issuer_id" type="BIGINT(20)" remarks="發卡商id">
-                <constraints nullable="false" foreignKeyName="fk_card_issuer_id" references="card_issuer(id)"/>
+                <constraints nullable="false" foreignKeyName="fk_card_product_card_issuer_id" references="card_issuer(id)"/>
+            </column>
+            <column name="card_issuer_name" type="VARCHAR(64)" remarks="發卡商名称">
+                <constraints nullable="false"/>
+            </column>
+            <column name="balance" type="DECIMAL(18,8)" remarks="總金額">
+                <constraints nullable="false"/>
             </column>
             <column name="cryptocurrency" type="VARCHAR(20)" remarks="虛擬貨幣">
-                <constraints nullable="false" foreignKeyName="fk_cryptocurrency_symbol" references="cryptocurrency(symbol)"/>
+                <constraints nullable="false" foreignKeyName="fk_card_product_cryptocurrency_symbol" references="cryptocurrency(symbol)"/>
             </column>
             <column name="currency" type="VARCHAR(20)" remarks="法幣">
-                <constraints nullable="false" foreignKeyName="fk_currency_symbol" references="currency(symbol)"/>
+                <constraints nullable="false" foreignKeyName="fk_card_product_currency_symbol" references="currency(symbol)"/>
             </column>
+            <column name="status" type="TINYINT(4)" remarks="狀態 1:啟用 2:停用"/>
             <column name="remark" type="VARCHAR(255)" remarks="備註"/>
+            <column name="product_description_id" type="BIGINT(20)" remarks="產品介紹id"/>
             <column name="created_at" type="timestamp" defaultValue="2000-01-01 00:00:00" remarks="创建时间"/>
             <column name="updated_at" type="timestamp" defaultValue="2000-01-01 00:00:00" remarks="修改时间"/>
         </createTable>
