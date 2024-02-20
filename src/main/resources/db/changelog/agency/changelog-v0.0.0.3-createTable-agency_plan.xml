@@ -5,16 +5,19 @@
         xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
          http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
 
-    <changeSet author="josh" id="v0.0.0.2-1">
+    <changeSet author="josh" id="v0.0.0.3-1">
         <createTable tableName="agency_plan" remarks="代理商方案" >
             <column name="id" type="BIGINT(20)" remarks="主键">
                 <constraints nullable="false" primaryKey="true"/>
             </column>
             <column name="agency_id" type="BIGINT(20)" remarks="代理商id">
-                <constraints nullable="false" foreignKeyName="fk_agency_id" references="agency(id)"/>
+                <constraints nullable="false" foreignKeyName="fk_agency_plan_agency_id" references="agency(id)"/>
             </column>
             <column name="agency_name" type="VARCHAR(64)" remarks="代理商名称">
                 <constraints nullable="false"/>
+            </column>
+            <column name="platform_id" type="BIGINT(20)" remarks="代理商所在平台id">
+                <constraints nullable="false" foreignKeyName="fk_agency_plan_platform_id" references="platform(id)"/>
             </column>
             <column name="registration_method" type="TINYINT(4)" remarks="註冊方式 1:手機 2:email"/>
             <column name="card_association" type="TINYINT(3)" remarks="信用卡組織 1:visa 2:mastercard 3:AE 4:JCB 5:unionPay">
@@ -35,7 +38,7 @@
         </modifySql>
     </changeSet>
 
-    <changeSet id="v0.0.0.2-2" author="josh">
+    <changeSet id="v0.0.0.3-2" author="josh">
         <addAutoIncrement columnDataType="BIGINT(20)" columnName="id" startWith="1" tableName="agency_plan"/>
         <sql dbms="mysql">
             ALTER TABLE `agency_plan` CHANGE `created_at` `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT "創建時間";

@@ -115,7 +115,7 @@
                 <version>${liquibase-maven-plugin.version}</version>
                 <configuration>
                     <driver>com.mysql.jdbc.Driver</driver>
-                    <url>jdbc:mysql://54.254.60.123:12678/seata</url>
+                    <url>jdbc:mysql://www.linkpaytest.com:12678/seata</url>
                     <username>devlinkpay</username>
                     <password>etmtduxp*nb!my8WRZ6</password>
                     <propertyFile>src/main/resources/liquibase.properties</propertyFile>
