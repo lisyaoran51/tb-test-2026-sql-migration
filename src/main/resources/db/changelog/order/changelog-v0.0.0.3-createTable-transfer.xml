@@ -21,6 +21,7 @@
             <column name="transfer_amount" type="DECIMAL(18,8)" remarks="交易金額">
                 <constraints nullable="false"/>
             </column>
+            <column name="received_amount" type="DECIMAL(18,8)" remarks="實際到帳金額"/>
             <column name="direction" type="TINYINT(4)" remarks="交易方向 1:存款 2:提款">
                 <constraints nullable="false"/>
             </column>
