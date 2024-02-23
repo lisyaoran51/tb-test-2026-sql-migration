@@ -19,6 +19,9 @@
             <column name="platform_id" type="BIGINT(20)" remarks="代理商所在平台id">
                 <constraints nullable="false" foreignKeyName="fk_agency_plan_platform_id" references="platform(id)"/>
             </column>
+            <column name="platform_name" type="VARCHAR(64)" remarks="代理商所在平台名称">
+                <constraints nullable="false"/>
+            </column>
             <column name="registration_method" type="TINYINT(4)" remarks="註冊方式 1:手機 2:email"/>
             <column name="card_association" type="TINYINT(3)" remarks="信用卡組織 1:visa 2:mastercard 3:AE 4:JCB 5:unionPay">
                 <constraints nullable="false"/>

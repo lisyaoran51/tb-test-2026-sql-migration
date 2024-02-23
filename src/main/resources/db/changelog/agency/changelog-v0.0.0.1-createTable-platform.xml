@@ -6,20 +6,13 @@
          http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
 
     <changeSet author="josh" id="v0.0.0.1-1">
-        <createTable tableName="agency" remarks="代理商" >
+        <createTable tableName="platform" remarks="代理商所在平台" >
             <column name="id" type="BIGINT(20)" remarks="主键">
                 <constraints nullable="false" primaryKey="true"/>
             </column>
-            <column name="name" type="VARCHAR(64)" remarks="代理商名称">
+            <column name="name" type="VARCHAR(64)" remarks="代理商所在平台名称">
                 <constraints nullable="false"/>
             </column>
-            <column name="country_code" type="SMALLINT" remarks="國際電話冠碼(ITU所訂) 中國:86 新加坡:65 台灣:886">
-                <constraints nullable="false"/>
-            </column>
-            <column name="national_phone_number" type="VARCHAR(40)" remarks="國內電話號碼">
-                <constraints nullable="false"/>
-            </column>
-            <column name="agency_status" type="TINYINT(4)" remarks="代理狀態 1:啟用 2:停用"/>
             <column name="registration_method" type="TINYINT(4)" remarks="註冊方式 1:手機 2:email"/>
             <column name="created_at" type="timestamp" defaultValue="2000-01-01 00:00:00" remarks="创建时间"/>
             <column name="updated_at" type="timestamp" defaultValue="2000-01-01 00:00:00" remarks="修改时间"/>
@@ -30,10 +23,10 @@
     </changeSet>
 
     <changeSet id="v0.0.0.1-2" author="josh">
-        <addAutoIncrement columnDataType="BIGINT(20)" columnName="id" startWith="1" tableName="agency"/>
+        <addAutoIncrement columnDataType="BIGINT(20)" columnName="id" startWith="1" tableName="platform"/>
         <sql dbms="mysql">
-            ALTER TABLE `agency` CHANGE `created_at` `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT "創建時間";
-            ALTER TABLE `agency` CHANGE `updated_at` `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT "更新時間";
+            ALTER TABLE `platform` CHANGE `created_at` `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT "創建時間";
+            ALTER TABLE `platform` CHANGE `updated_at` `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT "更新時間";
         </sql>
         <rollback>
         </rollback>

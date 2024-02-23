@@ -10,14 +10,16 @@
             <column name="id" type="BIGINT(20)" remarks="主键">
                 <constraints nullable="false" primaryKey="true"/>
             </column>
+            <column name="order_number" type="VARCHAR(150)" remarks="訂單編號"/>
             <column name="user_id" type="BIGINT(20)" remarks="用戶id">
                 <constraints nullable="false"/>
             </column>
-            <column name="order_number" type="VARCHAR(150)" remarks="訂單編號"/>
             <column name="user_first_name" type="VARCHAR(40)" remarks="用戶名"/>
             <column name="user_last_name" type="VARCHAR(40)" remarks="用戶姓"/>
             <column name="user_gender" type="TINYINT(4)" remarks="性別 1:男 2:女"/>
             <column name="user_nation_code" type="VARCHAR(10)" remarks="用戶國籍編碼(ISO 3166-1) 中國:CHN 新加坡:SGP 台灣:TWN"/>
+            <column name="user_country_code" type="SMALLINT" remarks="用戶國際電話冠碼(ITU所訂) 中國:86 新加坡:65 台灣:886"/>
+            <column name="user_national_phone_number" type="VARCHAR(40)" remarks="用戶國內電話號碼"/>
             <column name="transfer_id" type="BIGINT(20)" remarks="交易id">
                 <constraints nullable="false" foreignKeyName="fk_card_order_transfer_id" references="transfer(id)"/>
             </column>
@@ -27,13 +29,15 @@
                 <constraints nullable="false"/>
             </column>
             <column name="card_association" type="TINYINT(3)" remarks="信用卡組織 1:visa 2:mastercard 3:AE 4:JCB 5:unionPay"/>
-            <column name="agency_plan_id" type="BIGINT(20)" remarks="代理方案id"/>
-            <column name="agency_name" type="VARCHAR(64)" remarks="代理商名称"/>
-            <column name="referral_code" type="VARCHAR(40)" remarks="推薦碼"/>
+            <column name="platform_id" type="BIGINT(20)" remarks="代理所在平台id"/>
+            <column name="platform_name" type="VARCHAR(64)" remarks="代理商所在平台名称"/>
             <column name="platform_registration_method" type="TINYINT(4)" remarks="代理商所在平台註冊方式 1:手機 2:email 3:帳號"/>
             <column name="country_code_from_platform" type="SMALLINT" remarks="用戶在代理商所在平台註冊的國際電話冠碼(ITU所訂) 中國:86 新加坡:65 台灣:886"/>
             <column name="national_phone_number_from_platform" type="VARCHAR(40)" remarks="用戶在代理商所在平台註冊的國內電話號碼"/>
             <column name="email_from_platform" type="VARCHAR(100)" remarks="用戶在代理商所在平台註冊的email"/>
+            <column name="agency_plan_id" type="BIGINT(20)" remarks="代理方案id"/>
+            <column name="agency_name" type="VARCHAR(64)" remarks="代理商名称"/>
+            <column name="referral_code" type="VARCHAR(40)" remarks="推薦碼"/>
             <column name="cryptocurrency" type="VARCHAR(20)" remarks="虛擬貨幣">
                 <constraints nullable="false" foreignKeyName="fk_card_order_cryptocurrency" references="cryptocurrency(symbol)"/>
             </column>
@@ -63,7 +67,7 @@
             <column name="shipping_country_code" type="SMALLINT" remarks="貨運國際電話冠碼(ITU所訂) 中國:86 新加坡:65 台灣:886"/>
             <column name="shipping_national_phone_number" type="VARCHAR(40)" remarks="貨運國內電話號碼"/>
             <column name="payment_status" type="TINYINT(4)" remarks="付款狀態 1:創建中 2:待付款 3:付款中 4:完成付款 5:付款失敗 6:超時 7:金額不符 8:重新付款 9:上拋失敗"/>
-            <column name="shipping_status" type="TINYINT(4)" remarks="貨運狀態 1:等待貨運 2:已出貨 3:創建貨運失敗"/>
+            <column name="shipping_status" type="TINYINT(4)" remarks="貨運狀態 1:不需出貨 2:等待貨運 3:建立貨運中 4:已出貨 5:創建貨運失敗 6:出貨失敗"/>
             <column name="shipping_order_number" type="VARCHAR(150)" remarks="貨運編號"/>
             <column name="shipping_vendor" type="TINYINT(4)" remarks="物流公司 1:DHL 2:FedEx"/>
             <column name="delivery_fee" type="DECIMAL(18,8)" remarks="運費金額">
