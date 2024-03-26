@@ -21,8 +21,8 @@
             </column>
             <column name="range" type="TINYINT(3)" defaultValueNumeric="0" remarks="通道范围 1:中國 2:全球）"/>
             <column name="status" type="TINYINT(3)" defaultValueNumeric="0" remarks="使用状态 1:使用中 2:维护中）"/>
-            <column name="created_at" type="timestamp" defaultValue="2000-01-01 00:00:00" remarks="创建时间"/>
-            <column name="updated_at" type="timestamp" defaultValue="2000-01-01 00:00:00" remarks="修改时间"/>
+            <column name="created_at" type="TIMESTAMP(6)" defaultValue="2000-01-01 00:00:00" remarks="创建时间"/>
+            <column name="updated_at" type="TIMESTAMP(6)" defaultValue="2000-01-01 00:00:00" remarks="修改时间"/>
         </createTable>
         <modifySql dbms="mysql">
             <append value=" engine innodb" />
@@ -32,8 +32,8 @@
     <changeSet id="v0.0.0.1-2" author="josh">
         <addAutoIncrement columnDataType="BIGINT(20)" columnName="id" startWith="1" tableName="passageway"/>
         <sql dbms="mysql">
-            ALTER TABLE `passageway` CHANGE `created_at` `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT "創建時間";
-            ALTER TABLE `passageway` CHANGE `updated_at` `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT "更新時間";
+            ALTER TABLE `passageway` CHANGE `created_at` `created_at` TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) COMMENT "創建時間";
+            ALTER TABLE `passageway` CHANGE `updated_at` `updated_at` TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6) COMMENT "更新時間";
         </sql>
         <rollback>
         </rollback>

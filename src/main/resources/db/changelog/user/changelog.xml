@@ -9,4 +9,5 @@
     <include file="db/changelog/user/changelog-v0.0.0.2-createTable-token.xml"/>
     <include file="db/changelog/user/changelog-v0.0.0.3-createTable-user_platform.xml"/>
     <include file="db/changelog/user/changelog-v0.0.0.4-createTable-user_agency.xml"/>
+    <include file="db/changelog/user/changelog-v0.0.0.5-createTable-user_card_order.xml"/>
 </databaseChangeLog>

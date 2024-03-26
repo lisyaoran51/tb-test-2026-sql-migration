@@ -34,8 +34,11 @@
             <column name="user_platform_id" type="BIGINT(20)" remarks="平台id">
                 <constraints nullable="false" foreignKeyName="fk_user_agency_user_platform_id" references="user_platform(id)"/>
             </column>
-            <column name="created_at" type="timestamp" defaultValue="2000-01-01 00:00:00" remarks="创建时间"/>
-            <column name="updated_at" type="timestamp" defaultValue="2000-01-01 00:00:00" remarks="修改时间"/>
+            <column name="created_at" type="TIMESTAMP(6)" defaultValue="2000-01-01 00:00:00" remarks="创建时间"/>
+            <column name="updated_at" type="TIMESTAMP(6)" defaultValue="2000-01-01 00:00:00" remarks="修改时间"/>
+            <column name="deleted" type="TINYINT(4)" remarks="邏輯刪除 0:未刪除 1:刪除" defaultValue="0">
+                <constraints nullable="false"/>
+            </column>
 
         </createTable>
         <modifySql dbms="mysql">
@@ -51,8 +54,8 @@
           tableName="user_agency"
         />
         <sql dbms="mysql">
-            ALTER TABLE `user_agency` CHANGE `created_at` `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT "創建時間";
-            ALTER TABLE `user_agency` CHANGE `updated_at` `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT "更新時間";
+            ALTER TABLE `user_agency` CHANGE `created_at` `created_at` TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) COMMENT "創建時間";
+            ALTER TABLE `user_agency` CHANGE `updated_at` `updated_at` TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6) COMMENT "更新時間";
         </sql>
         <rollback>
         </rollback>

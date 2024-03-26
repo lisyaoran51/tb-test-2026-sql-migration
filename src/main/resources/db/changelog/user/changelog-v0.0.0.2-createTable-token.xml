@@ -13,26 +13,18 @@
             <column name="jwt_id" type="VARCHAR(100)" remarks="jwt中jti欄位">
                 <constraints nullable="true" unique="true" />
             </column>
-            <column name="subject" type="VARCHAR(255)" remarks="對象 jwt中sub欄位" defaultValue="">
-                <constraints nullable="true"/>
-            </column>
-            <column name="audience" type="VARCHAR(255)" remarks="面向 jwt中aud欄位" defaultValue="">
-                <constraints nullable="true"/>
-            </column>
-            <column name="not_before" type="TIMESTAMP" defaultValue="2000-01-01 00:00:00" remarks="時間之前不可用 jwt中nbf欄位">
-                <constraints nullable="true"/>
-            </column>
-            <column name="issuer" type="VARCHAR(255)" remarks="簽發者 jwt中iss欄位">
-                <constraints nullable="true" unique="false" />
-            </column>
-            <column name="issued_at" type="TIMESTAMP" defaultValue="2000-01-01 00:00:00" remarks="簽發時間 jwt中iat欄位">
+            <column name="subject" type="VARCHAR(255)" remarks="對象 jwt中sub欄位" defaultValue=""/>
+            <column name="audience" type="VARCHAR(255)" remarks="面向 jwt中aud欄位" defaultValue=""/>
+            <column name="not_before" type="TIMESTAMP(6)" defaultValue="2000-01-01 00:00:00" remarks="時間之前不可用 jwt中nbf欄位"/>
+            <column name="issuer" type="VARCHAR(255)" remarks="簽發者 jwt中iss欄位"/>
+            <column name="issued_at" type="TIMESTAMP(6)" defaultValue="2000-01-01 00:00:00" remarks="簽發時間 jwt中iat欄位">
                 <constraints nullable="false"/>
             </column>
-            <column name="expiration" type="TIMESTAMP" defaultValue="2000-01-01 00:00:00" remarks="過期時間 jwt中exp欄位">
+            <column name="expiration" type="TIMESTAMP(6)" defaultValue="2000-01-01 00:00:00" remarks="過期時間 jwt中exp欄位">
                 <constraints nullable="false"/>
             </column>
             <column name="role" type="TINYINT(4)" remarks="角色" />
-            <column name="caller" type="VARCHAR(100)" remarks="呼叫程式" />
+            <column name="caller" type="VARCHAR(255)" remarks="呼叫程式" />
             <column name="type" type="TINYINT(4)" remarks = "token種類 1:access token 2:refresh token" />
         </createTable>
         <modifySql dbms="mysql">

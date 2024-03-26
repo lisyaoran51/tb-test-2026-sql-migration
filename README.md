@@ -28,6 +28,13 @@ mvn clean package liquibase:update -DskipTests -f user-pom.xml -Dspring.config.l
 mvn clean package liquibase:update -DskipTests -f order-pom.xml -Dspring.config.location=src/main/resource/application-order.yml
 mvn clean package liquibase:update -DskipTests -f order-pom-local.xml -Dspring.config.location=src/main/resource/application-order.yml
 
+# xxl
+mvn clean package liquibase:update -DskipTests -f xxl-pom-local.xml -Dspring.config.location=src/main/resource/application-xxl.yml
+mvn clean package liquibase:update -DskipTests -f xxl-pom.xml -Dspring.config.location=src/main/resource/application-xxl.yml
+
+# management
+mvn clean package liquibase:update -DskipTests -f management-pom-local.xml -Dspring.config.location=src/main/resource/application-management.yml
+mvn clean package liquibase:update -DskipTests -f management-pom.xml -Dspring.config.location=src/main/resource/application-management.yml
 
 
 mvn clean package liquibase:rollback -Dliquibase.rollbackCount=1 -DskipTests -f order-pom.xml

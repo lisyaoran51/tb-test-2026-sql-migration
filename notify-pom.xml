@@ -121,7 +121,7 @@
                     <propertyFile>src/main/resources/liquibase.properties</propertyFile>
                     <outputChangeLogFile>src/main/resources/db/changelog/notify/output.changelog.xml</outputChangeLogFile>
                     <changeLogFile>src/main/resources/db/changelog/notify/changelog.xml</changeLogFile>
-                    <diffChangeLogFile>src/main/resources/db/changelog/${activeProfile}/${maven.build.timestamp}_changelog.xml</diffChangeLogFile>
+                    <diffChangeLogFile>src/main/resources/db/changelog/${activeProfile}/${maven.build.TIMESTAMP(6)}_changelog.xml</diffChangeLogFile>
                     <logging>info</logging>
                 </configuration>
 
