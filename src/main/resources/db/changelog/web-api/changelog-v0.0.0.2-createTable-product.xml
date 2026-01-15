@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+         http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet author="josh" id="v0.0.0.2-1">
+        <createTable tableName="product" remarks="product" >
+            <column name="id" type="BIGINT(20)" remarks="主键">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="product_category_id" type="BIGINT(20)" remarks="product category id">
+                <constraints nullable="false"/>
+            </column>
+            <column name="unit_price" type="DECIMAL(18,8)" remarks="price">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP(6)" defaultValue="2000-01-01 00:00:00" remarks="创建时间"/>
+            <column name="updated_at" type="TIMESTAMP(6)" defaultValue="2000-01-01 00:00:00" remarks="修改时间"/>
+        </createTable>
+        <modifySql dbms="mysql">
+            <append value=" engine innodb" />
+        </modifySql>
+    </changeSet>
+
+    <changeSet id="v0.0.0.2-2" author="josh">
+        <addAutoIncrement columnDataType="BIGINT(20)" columnName="id" startWith="1" tableName="product"/>
+        <sql dbms="mysql">
+            ALTER TABLE `product` CHANGE `created_at` `created_at` TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) COMMENT "創建時間";
+            ALTER TABLE `product` CHANGE `updated_at` `updated_at` TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6) COMMENT "更新時間";
+        </sql>
+        <rollback>
+        </rollback>
+    </changeSet>
+
+    <changeSet author="josh" id="v0.0.0.2-3">
+        <insert tableName="product">
+            <column name="id" value="1"/>
+            <column name="product_category_id" value="1"/>
+            <column name="unit_price" value="100"/>
+        </insert>
+        <insert tableName="product">
+            <column name="id" value="2"/>
+            <column name="product_category_id" value="2"/>
+            <column name="unit_price" value="300"/>
+        </insert>
+        <insert tableName="product">
+            <column name="id" value="3"/>
+            <column name="product_category_id" value="3"/>
+            <column name="unit_price" value="10000"/>
+        </insert>
+        <rollback>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

@@ -8,10 +8,10 @@
         <version>3.1.5</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
-    <groupId>com.linkpay</groupId>
+    <groupId>com.tb_test_2026</groupId>
     <artifactId>sql-migration</artifactId>
     <version>3.0.0</version>
-    <name>card</name>
+    <name>order</name>
     <description>Liquibase Demo project with Spring Boot and Spring Data</description>
 
     <properties>
@@ -115,12 +115,12 @@
                 <version>${liquibase-maven-plugin.version}</version>
                 <configuration>
                     <driver>com.mysql.jdbc.Driver</driver>
-                    <url>jdbc:mysql://www.linkpaytest.com:12678/linkpay_card</url>
-                    <username>devlinkpay</username>
-                    <password>etmtduxp*nb!my8WRZ6</password>
+                    <url>jdbc:mysql://localhost:3310/web_api</url>
+                    <username>root</username>
+                    <password>123456</password>
                     <propertyFile>src/main/resources/liquibase.properties</propertyFile>
-                    <outputChangeLogFile>src/main/resources/db/changelog/card/output.changelog.xml</outputChangeLogFile>
-                    <changeLogFile>src/main/resources/db/changelog/card/changelog.xml</changeLogFile>
+                    <outputChangeLogFile>src/main/resources/db/changelog/web-api/output.changelog.xml</outputChangeLogFile>
+                    <changeLogFile>src/main/resources/db/changelog/web-api/changelog.xml</changeLogFile>
                     <diffChangeLogFile>src/main/resources/db/changelog/${activeProfile}/${maven.build.TIMESTAMP(6)}_changelog.xml</diffChangeLogFile>
                     <logging>info</logging>
                 </configuration>

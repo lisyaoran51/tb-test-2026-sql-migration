@@ -1,5 +1,8 @@
 https://github.com/dicksonmulli/liquibase-with-springboot
 
+$env:JAVA_HOME="C:\Program Files\Zulu\zulu-17";mvn clean package liquibase:update "-DskipTests" "-fweb-api-pom-local.xml" "-Dspring.config.location=src/main/resources/application-web-api.yml"
+
+
 mvn clean package liquibase:update -DskipTests -f notify-pom.xml
 mvn clean package liquibase:rollback -Dliquibase.rollbackCount=1 -DskipTests
 

@@ -1,4 +1,4 @@
-package com.linkpay.sqlMigration;
+package com.tb_test_2026.sqlMigration;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

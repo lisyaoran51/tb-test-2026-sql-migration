@@ -8,7 +8,7 @@
         <version>3.1.5</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
-    <groupId>com.linkpay</groupId>
+    <groupId>com.tb_test_2026</groupId>
     <artifactId>sql-migration</artifactId>
     <version>3.0.0</version>
     <name>liquibasedemo</name>
@@ -115,7 +115,7 @@
                 <version>${liquibase-maven-plugin.version}</version>
                 <configuration>
                     <driver>com.mysql.jdbc.Driver</driver>
-                    <url>jdbc:mysql://localhost:3311/linkpay_user</url>
+                    <url>jdbc:mysql://localhost:3310/user</url>
                     <username>root</username>
                     <password>123456</password>
                     <propertyFile>src/main/resources/liquibase.properties</propertyFile>
